@@ -1,0 +1,59 @@
+title = "Landit source checks"
+
+[extend]
+useDefault = true
+
+# Keep client identifiers and project configuration out of source as well.
+[[rules]]
+id = "landit-service-token"
+description = "Embedded service or analytics key"
+regex = '''\b(?:phc_|phx_|sb_publishable_|sb_secret_|sbp_)[a-zA-Z0-9_-]{16,}'''
+
+[[rules]]
+id = "landit-provider-key"
+description = "Embedded AI provider key"
+regex = '''\b(?:sk-(?:proj-|ant-)?|gsk_|AIza)[a-zA-Z0-9_-]{16,}'''
+
+[[rules]]
+id = "landit-embedded-swift-key"
+description = "Hardcoded Swift credential"
+path = '''(?i)\.swift$'''
+regex = '''(?i)\b(?:let|var)\s+\w*(?:api_?key|app_?key|access_?token|refresh_?token|private_?key|client_?secret|password|secret_?key|auth_?token)\s*(?::\s*String\??\s*)?=\s*#?"([^"\r\n\\]{8,})"'''
+secretGroup = 1
+
+[[rules]]
+id = "landit-config-value"
+description = "Embedded credential in configuration or script"
+path = '''(?i)\.(?:json|toml|yaml|yml|xcconfig|py|sh|ini|env|plist)$'''
+regex = '''(?i)\b[\w-]*(?:api[_-]?key|app[_-]?key|auth[_-]?token|access[_-]?token|private[_-]?key|client[_-]?secret|app[_-]?password|service[_-]?role[_-]?key|releases[_-]?pat)["']?\s*[:=]\s*["']?([a-z0-9_+./=-]{12,})'''
+secretGroup = 1
+
+[[rules]]
+id = "landit-home-path"
+description = "Absolute user home in source"
+regex = '''(?:/Users|/home)/([a-zA-Z0-9._-]+)/(?:Desktop|Downloads|Documents|Library|Projects|[a-zA-Z0-9_-]+-projects)/'''
+secretGroup = 1
+    [[rules.allowlists]]
+    condition = "AND"
+    paths = ['''(^|/)Landit/LanditTests/Settings/DiagnosticsTests\.swift$''']
+    regexes = ['''^(?:janedoe|someoneelse)$''']
+
+# The default detectors misread names in two job-board lists and a pair of
+# analysis-type comments. Require the exact detector, path AND extracted text.
+[[allowlists]]
+targetRules = ["linkedin-client-secret"]
+condition = "AND"
+paths = ['''(^|/)Landit/Landit/Core/Storage/(?:AnalysisStore|Database)\.swift$''']
+regexes = ['''^coverLetterScore$''']
+
+[[allowlists]]
+targetRules = ["linkedin-client-secret"]
+condition = "AND"
+paths = ['''(^|/)Landit/Landit/Resources/greenhouse_slugs\.json$''']
+regexes = ['''^headoutreferrals$''']
+
+[[allowlists]]
+targetRules = ["sumologic-access-id"]
+condition = "AND"
+paths = ['''(^|/)Landit/Landit/Resources/lever_slugs\.json$''']
+regexes = ['''^sundaysfordogs$''']

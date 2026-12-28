@@ -1,0 +1,113 @@
+# Xcode
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+DerivedData/
+
+# SPM
+.build/
+.swiftpm/
+# Package.resolved — tracked for dependency pinning
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Xcodegen
+*.xcodeproj
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Build artifacts
+*.app/
+Landit/Landit.app/
+Landit/.build-release-*/
+*.dmg
+
+# Cloudflare Workers
+.wrangler/
+
+# Secrets
+.env
+*.key
+**/APIKeys.swift
+**/Secrets.swift
+
+# Local configuration, user data and signing files
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+*.pem
+*.sqlite*
+*.db
+*.xcuserstate
+*.xcresult
+.playwright-cli/
+.playwright-mcp/
+
+# Credentials, export archives and developer-only work
+*.env
+.dev.vars
+.dev.vars.*
+.netrc
+.npmrc
+.pypirc
+auth.json
+credentials.json
+service-account*.json
+secrets.*
+!.github/workflows/secrets.yml
+id_rsa*
+id_ed25519*
+*.pfx
+*.cer
+*.provisionprofile
+*.keychain*
+*.jks
+*.keystore
+*.pkg
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.db-*
+*.log
+*.ips
+*.crash
+*.xcarchive/
+*.dSYM/
+xcuserdata/
+.planning/
+.claude/
+.codex/
+.ssh/
+.aws/
+.gnupg/
+*.7z
+*.rar
+*.gz
+*.xz
+*.bz2
+*.bak
+*.kdbx
+*.der
+*.csr
+*.crt
+*.ovpn
+*.tfstate*
+*.har
+GoogleService-Info*.plist
+google-services*.json
+client_secret*.json
+service_account*.json
