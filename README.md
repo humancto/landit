@@ -68,10 +68,6 @@ Swift Package Manager fetches pinned dependencies on the first build. Use a sepa
 
 [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-## About me
+## Follow me
 
-I’m [Archy Rapaka](https://humancto.com/), the developer behind Landit. I build Mac apps and developer tools. Landit brings the job listing, your notes and the next step together on your Mac.
-
-[More projects](https://humancto.com/projects/) · [GitHub](https://github.com/humancto) · [LinkedIn](https://www.linkedin.com/in/archithr/) · [Landit support](mailto:support@humancto.com?subject=Landit%20support)
-
-[#macOS](https://github.com/topics/macos) [#SwiftUI](https://github.com/topics/swiftui) [#JobSearch](https://github.com/topics/job-search) [#InterviewPrep](https://github.com/topics/interview-preparation) [#LocalFirst](https://github.com/topics/local-first) [#Ollama](https://github.com/topics/ollama)
+[LinkedIn](https://www.linkedin.com/in/archithr/) · [HumanCTO](https://humancto.com/) · [X (@humancto)](https://x.com/humancto)
